@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>⚡ EV Neural Playground 3.0</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="hero">
+    <h1>⚡ EV Neural Playground 3.0</h1>
+    <p>Interactive Neural Network for Smart Energy & Cost Prediction</p>
+    <div class="train-controls">
+      <button id="playBtn">▶️</button>
+      <button id="pauseBtn">⏸️</button>
+      <span>Epoch: <span id="epochCount">0</span></span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT PANEL -->
+    <aside class="panel left">
+      <h2>📊 Data & Features</h2>
+      <label>Dataset
+        <select id="datasetSelect">
+          <option value="ev">EV Ecosystem (El_kWh)</option>
+          <option value="evision">E-VISION (Cost & Total_kWh)</option>
+        </select>
+      </label>
+      <label>Train/Test Split <input type="range" id="split" min="10" max="90" value="50"></label>
+      <label>Noise <input type="range" id="noise" min="0" max="1" step="0.1" value="0"></label>
+      <label>Batch Size <input type="range" id="batch" min="1" max="50" value="10"></label>
+      <button id="regenBtn">♻️ Regenerate</button>
+
+      <h3>🔧 Features</h3>
+      <div id="featureBox"></div>
+    </aside>
+
+    <!-- CENTER PANEL -->
+    <main class="panel center">
+      <h2>🧠 Neural Network</h2>
+      <h3>Hidden Layers</h3>
+      <div id="layersBox"></div>
+      <button id="addLayer">+ Layer</button>
+      <button id="removeLayer">- Layer</button>
+
+      <svg id="nn_svg"></svg>
+
+      <div class="charts">
+        <canvas id="lossChart"></canvas>
+        <canvas id="featChart"></canvas>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="panel right">
+      <h2>⚡ Training</h2>
+      <label>Learning Rate <input type="range" id="lr" min="0.001" max="0.1" step="0.001" value="0.01"></label>
+      <label>Activation
+        <select id="activation">
+          <option>tanh</option>
+          <option>relu</option>
+          <option>sigmoid</option>
+        </select>
+      </label>
+      <label>Regularization
+        <select id="reg">
+          <option value="none">None</option>
+          <option value="l1">L1</option>
+          <option value="l2">L2</option>
+        </select>
+      </label>
+      <label>Problem
+        <select id="problem">
+          <option>Regression</option>
+          <option>Classification</option>
+        </select>
+      </label>
+      <div class="lossBox">
+        <p>Training Loss: <span id="trainLoss">—</span></p>
+        <p>Test Loss: <span id="testLoss">—</span></p>
+      </div>
+
+      <h2>🔮 Predictions</h2>
+      <div id="inputBox"></div>
+      <button id="predictBtn">⚡ Predict</button>
+      <div id="predictGauges">
+        <div class="gauge" id="gaugeEl">El_kWh</div>
+        <div class="gauge" id="gaugeCost">Cost</div>
+        <div class="gauge" id="gaugeTotal">Total kWh</div>
+      </div>
+
+      <h2>🌈 Output Heatmap</h2>
+      <canvas id="heatmap"></canvas>
+    </aside>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with ❤️ for EV Smart Cities</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

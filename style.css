@@ -1,0 +1,128 @@
+/* 🌌 Global */
+body {
+  margin:0;
+  font-family:Orbitron,Segoe UI,Roboto,sans-serif;
+  background:linear-gradient(120deg,#050d1a,#0b1930,#051a3a);
+  color:#eaf4ff;
+  overflow-x:hidden;
+}
+
+/* 🌟 Hero / Header */
+.hero, .topbar {
+  text-align:center;
+  padding:20px;
+  background:radial-gradient(circle,#0f2b45,#050d1a);
+  color:#0ff;
+  text-shadow:0 0 10px #0ff;
+  animation:pulse 3s infinite alternate;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.hero h1, .topbar h1 {
+  margin:0;
+  font-size:22px;
+}
+@keyframes pulse {
+  from { opacity:.9 }
+  to { opacity:1 }
+}
+
+/* 📐 Layout */
+.layout {
+  display:flex;
+  gap:12px;
+  padding:12px;
+}
+.panel {
+  background:rgba(20,30,60,.85);
+  border-radius:12px;
+  padding:12px;
+  box-shadow:0 0 15px rgba(0,255,255,0.3);
+}
+.left { width:240px; }
+.right { width:280px; }
+.center {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+h2, h3 {
+  margin-top:0;
+  color:#0ff;
+}
+
+/* 🎛️ Controls */
+label {
+  display:block;
+  font-size:13px;
+  margin:6px 0;
+}
+input[type=range] { width:100%; }
+
+button {
+  margin:8px 0;
+  padding:10px 14px;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  background:linear-gradient(45deg,#0ff,#09f);
+  color:#041;
+  cursor:pointer;
+  text-shadow:0 0 6px #fff;
+  transition:.3s;
+}
+button:hover {
+  transform:scale(1.05);
+  box-shadow:0 0 20px #0ff;
+}
+
+/* 🧠 Neural Network Viz */
+#nn_svg {
+  width:100%;
+  height:300px;
+  background:#0e1624;
+  border-radius:8px;
+}
+canvas {
+  border-radius:6px;
+  background:#101a2c;
+}
+#heatmap {
+  width:100%;
+  height:220px;
+  border-radius:12px;
+}
+
+/* 📊 Loss Box + Tiles */
+.lossBox {
+  margin-top:10px;
+  font-size:14px;
+}
+.tile {
+  margin-top:6px;
+  padding:10px;
+  background:rgba(255,255,255,0.05);
+  border-radius:6px;
+  font-size:14px;
+}
+
+/* 🔮 Gauges */
+.gauge {
+  width:100%;
+  margin:6px 0;
+  padding:14px;
+  border-radius:12px;
+  background:#111;
+  color:#0ff;
+  font-size:16px;
+  text-align:center;
+  box-shadow:0 0 10px #0ff inset;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow {
+  from { box-shadow:0 0 6px #0ff inset }
+  to { box-shadow:0 0 20px #0ff inset }
+}
